@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ poll.question }}</title>
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h2>{{ poll.question }}</h2>
+        {% if error_message %}<div class="error-msg">{{ error_message }}</div>{% endif %}
+        <form method="post" action="{% url 'vote' poll.id %}">
+          {% csrf_token %}
+          {% for choice in poll.choices.all %}
+            <label class="choice-label">
+                <input type="radio" name="choice" value="{{ choice.id }}"> 
+                {{ choice.choice_text }}
+            </label>
+          {% endfor %}
+          <button type="submit" class="btn">Submit Vote</button>
+        </form>
+        <a href="{% url 'poll_list' %}" class="back-link">&larr; Back to Polls</a>
+    </div>
+</body>
+</html>
